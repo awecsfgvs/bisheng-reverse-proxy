@@ -1,0 +1,17 @@
+# bisheng-reverse-proxy — Caddy 版
+# 用法：
+#   UPSTREAM_HOST=chat.example.edu.cn LISTEN_ADDR=:8080 caddy run --config caddy/Caddyfile
+#
+# 说明：reverse_proxy 的 upstream 写 https://{$UPSTREAM_HOST}，
+# Caddy 会自动用该域名做 SNI 与证书校验；header_up Host 强制保留上游域名。
+
+{$LISTEN_ADDR::8080} {
+	reverse_proxy https://{$UPSTREAM_HOST:chat.example.edu.cn} {
+		header_up Host {$UPSTREAM_HOST:chat.example.edu.cn}
+		header_up -Accept-Encoding
+		header_down -X-Frame-Options
+		header_down -Content-Security-Policy
+		# SSE / 长回答：立即刷出
+		flush_interval -1
+	}
+}
