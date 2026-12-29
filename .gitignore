@@ -1,0 +1,11 @@
+# 本地/敏感配置
+.env
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器
+.idea/
+.vscode/
