@@ -1,0 +1,14 @@
+services:
+  bisheng-proxy:
+    image: nginx:1.27-alpine
+    container_name: bisheng-proxy
+    restart: unless-stopped
+    ports:
+      - "${LISTEN_PORT:-8080}:8080"
+    environment:
+      UPSTREAM_HOST: ${UPSTREAM_HOST:?set UPSTREAM_HOST in .env}
+      LISTEN_PORT: 8080
+      SERVER_NAME: ${SERVER_NAME:-_}
+      PUBLIC_HOST: ${PUBLIC_HOST:-}
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
